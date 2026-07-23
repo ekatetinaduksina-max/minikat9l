@@ -139,7 +139,7 @@ function updateUI(){
 }
 function showOverlay(title,copy,button="Играть снова"){
   running=false;
-  ui.overlay.querySelector(".eyebrow").textContent="CRYSTAL RAID • v0.2";
+  ui.overlay.querySelector(".eyebrow").textContent="CRYSTAL RAID • v0.2.1";
   ui.overlay.querySelector("h1").textContent=title;
   ui.overlay.querySelectorAll("p")[1].textContent=copy;
   ui.start.textContent=button;

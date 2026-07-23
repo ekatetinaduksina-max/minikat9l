@@ -149,3 +149,140 @@ canvas {
   .hud-card { padding: 6px 9px; min-height: 35px; gap: 5px; }
   #weapon, #weapon + * { display: none; }
 }
+
+
+/* Mobile portrait fix */
+@media (orientation: portrait) and (pointer: coarse) {
+  html, body {
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  #shell {
+    min-height: 100dvh;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  #game-frame {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  #hud,
+  #mobile-controls {
+    display: none;
+  }
+
+  #overlay {
+    inset: 0;
+    padding:
+      max(18px, env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-right))
+      max(22px, env(safe-area-inset-bottom))
+      max(18px, env(safe-area-inset-left));
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(95,64,150,.25), transparent 36%),
+      rgba(7,6,12,.94);
+  }
+
+  .panel {
+    width: min(92vw, 460px);
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .panel h1 {
+    font-size: clamp(34px, 11vw, 52px);
+    line-height: .98;
+  }
+
+  .panel p {
+    margin: 12px 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .controls-copy {
+    font-size: 13px !important;
+  }
+
+  .controls-copy::after {
+    content: "Поверните телефон горизонтально после запуска.";
+    display: block;
+    margin-top: 8px;
+    color: #bfaeff;
+    font-weight: 800;
+  }
+
+  #start {
+    display: inline-block;
+    width: min(100%, 260px);
+    margin-top: 10px;
+    padding: 15px 18px;
+    font-size: 17px;
+  }
+}
+
+/* Full-screen landscape layout */
+@media (orientation: landscape) and (pointer: coarse) {
+  html, body, #shell {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  #shell {
+    padding: 0;
+  }
+
+  #game-frame {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  #overlay {
+    padding:
+      max(12px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  .panel {
+    width: min(540px, 76vw);
+    padding: 20px 24px;
+  }
+
+  .panel h1 {
+    font-size: clamp(32px, 6vw, 48px);
+  }
+
+  .panel p {
+    margin: 8px 0;
+  }
+
+  #mobile-controls {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+  }
+}
